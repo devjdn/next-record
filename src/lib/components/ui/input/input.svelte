@@ -21,16 +21,16 @@
         "data-slot": dataSlot = "input",
         ...restProps
     }: Props = $props();
+
+    const inputClasses =
+        "h-9 w-full min-w-0 rounded-md border border-control-border bg-transparent px-2.5 py-1 text-base md:text-sm placeholder:text-muted-foreground hover:border-muted-foreground focus:border-foreground focus:outline-1 focus:outline-foreground aria-invalid:border-destructive-foreground aria-invalid:focus:outline-destructive-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50";
 </script>
 
 {#if type === "file"}
     <input
         bind:this={ref}
         data-slot={dataSlot}
-        class={cn(
-            "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-            className,
-        )}
+        class={cn(inputClasses, className)}
         type="file"
         bind:files
         bind:value
@@ -40,10 +40,7 @@
     <input
         bind:this={ref}
         data-slot={dataSlot}
-        class={cn(
-            "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-            className,
-        )}
+        class={cn(inputClasses, className)}
         {type}
         bind:value
         {...restProps}

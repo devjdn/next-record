@@ -30,7 +30,7 @@ const handleFontPreloading: Handle = async ({ event, resolve }) => {
 		preload: (asset) =>
 			asset.type === "js" ||
 			asset.type === "css" ||
-			(asset.type === "font" && asset.filename.includes("InterVariable")),
+			(asset.type === "font" && asset.filename.includes("instrument-sans-latin-wght-normal")),
 	});
 };
 

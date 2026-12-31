@@ -1,37 +1,37 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/forms';
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-	font-family: "Inter";
-	src: url("/src/lib/assets/fonts/InterVariable.woff2") format("woff2");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-}
-
 @theme {
-	--font-sans: "Inter", sans-serif;
-	--color-neutral-50: oklch(0.985 0 0);
-	--color-neutral-100: oklch(0.96 0 0);
-	--color-neutral-200: oklch(0.92 0 0);
-	--color-neutral-300: oklch(0.86 0 0);
-	--color-neutral-400: oklch(0.76 0 0);
-	--color-neutral-500: oklch(0.64 0 0);
-	--color-neutral-600: oklch(0.52 0 0);
-	--color-neutral-700: oklch(0.41 0 0);
-	--color-neutral-800: oklch(0.31 0 0);
-	--color-neutral-900: oklch(0.22 0 0);
-	--color-neutral-950: oklch(0.14 0 0);
+	--font-sans: "Instrument Sans Variable", sans-serif;
+
+	/* Overrides Tailwind's neutrals. Warmth is set by --warmth on :root */
+	--color-neutral-50: oklch(0.956 calc(0.007 * var(--warmth)) 110);
+	--color-neutral-100: oklch(0.936 calc(0.007 * var(--warmth)) 110);
+	--color-neutral-200: oklch(0.905 calc(0.008 * var(--warmth)) 110);
+	--color-neutral-300: oklch(0.855 calc(0.01 * var(--warmth)) 110);
+	--color-neutral-400: oklch(0.73 calc(0.013 * var(--warmth)) 110);
+	--color-neutral-500: oklch(0.6 calc(0.014 * var(--warmth)) 110);
+	--color-neutral-600: oklch(0.452 calc(0.012 * var(--warmth)) 110);
+	--color-neutral-700: oklch(0.37 calc(0.012 * var(--warmth)) 110);
+	--color-neutral-800: oklch(0.32 calc(0.012 * var(--warmth)) 110);
+	--color-neutral-900: oklch(0.268 calc(0.01 * var(--warmth)) 110);
+	--color-neutral-950: oklch(0.22 calc(0.008 * var(--warmth)) 110);
+
 	--tracking-tight: -0.02em;
 }
 
 :root {
+	/* 0 = true grey, 1 = olive-warm, 1.5 = more olive */
+	--warmth: 0.5;
+
 	/* Page and content */
-	--background: var(--color-neutral-50);
+	--background: var(--color-neutral-100);
 	--foreground: var(--color-neutral-900);
-	--muted: var(--color-neutral-100);
+	--surface: var(--color-neutral-50);
+	--muted: var(--color-neutral-200);
 	--muted-foreground: var(--color-neutral-600);
 
 	/* Page actions */
@@ -42,12 +42,16 @@
 	--accent: var(--color-neutral-200);
 	--accent-foreground: var(--color-neutral-900);
 
+	/* Brand accents */
+	--link: #315eaa;
+	--positive: #34724f;
+
 	/* Destructive */
 	--destructive: oklch(0.94 0.045 25);
 	--destructive-foreground: oklch(0.38 0.14 25);
 
-	/* Popover layer */
-	--popover: var(--color-neutral-800);
+	/* Popover layer (inverted) */
+	--popover: var(--color-neutral-900);
 	--popover-foreground: var(--color-neutral-100);
 	--popover-muted-foreground: color-mix(in oklch, var(--popover-foreground) 60%, var(--popover));
 	--popover-primary: var(--color-neutral-50);
@@ -63,9 +67,10 @@
 	);
 
 	/* Inputs and borders */
-	--input: var(--color-neutral-100);
+	--input: var(--color-neutral-50);
 	--input-foreground: var(--color-neutral-900);
 	--border: var(--color-neutral-300);
+	--control-border: var(--color-neutral-500);
 	--ring: var(--color-neutral-600);
 
 	/* Feedback */
@@ -82,31 +87,39 @@
 	--grid-gap: 0.75rem;
 	--icon-text-gap: 0.5rem;
 	--content-max-width: 90rem;
-	--radius: 0.875rem;
+	--radius: 0.375rem;
 }
 
 .dark {
 	/* Page and content */
 	--background: var(--color-neutral-950);
-	--foreground: var(--color-neutral-50);
-	--muted: var(--color-neutral-900);
+	--foreground: var(--color-neutral-100);
+	--surface: var(--color-neutral-900);
+	--muted: var(--color-neutral-800);
 	--muted-foreground: var(--color-neutral-400);
 
 	/* Page actions */
-	--primary: var(--color-neutral-50);
-	--primary-foreground: var(--color-neutral-900);
+	--primary: var(--color-neutral-100);
+	--primary-foreground: var(--color-neutral-950);
 	--secondary: var(--color-neutral-800);
 	--secondary-foreground: var(--color-neutral-100);
 	--accent: var(--color-neutral-800);
 	--accent-foreground: var(--color-neutral-100);
 
+	/* Brand accents */
+	--link: #8fb0e8;
+	--positive: #7fc29b;
+
 	/* Destructive */
 	--destructive: oklch(0.32 0.1 25);
 	--destructive-foreground: oklch(0.85 0.08 25);
 
+	/* Popover layer: one step up so it stands off the page */
+	--popover: var(--color-neutral-800);
+
 	/* Inputs and borders */
 	--input: var(--color-neutral-900);
-	--input-foreground: var(--color-neutral-50);
+	--input-foreground: var(--color-neutral-100);
 	--border: var(--color-neutral-700);
 	--ring: var(--color-neutral-400);
 
@@ -115,22 +128,13 @@
 	--success-foreground: oklch(0.82 0.1 150);
 	--warning: oklch(0.32 0.08 85);
 	--warning-foreground: oklch(0.85 0.1 85);
-
-	/* Spacing and sizing — unchanged */
-	--inline-spacing: 1rem;
-	--section-padding: 2rem;
-	--section-spacing: 3rem;
-	--page-block-spacing: 1.5rem;
-	--grid-gap: 0.75rem;
-	--icon-text-gap: 0.5rem;
-	--content-max-width: 90rem;
-	--radius: 0.875rem;
 }
 
 @theme inline {
 	/* Page and content */
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
+	--color-surface: var(--surface);
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
 
@@ -143,6 +147,10 @@
 	--color-accent-foreground: var(--accent-foreground);
 	--color-destructive: var(--destructive);
 	--color-destructive-foreground: var(--destructive-foreground);
+
+	/* Brand accents */
+	--color-link: var(--link);
+	--color-positive: var(--positive);
 
 	/* Popover layer */
 	--color-popover: var(--popover);
@@ -160,6 +168,7 @@
 	--color-input: var(--input);
 	--color-input-foreground: var(--input-foreground);
 	--color-border: var(--border);
+	--color-control-border: var(--control-border);
 	--color-ring: var(--ring);
 
 	/* Feedback */
@@ -175,6 +184,8 @@
 	--spacing-page-block-spacing: var(--page-block-spacing);
 	--spacing-grid-gap: var(--grid-gap);
 	--spacing-icon-text-gap: var(--icon-text-gap);
+
+	/* Radius */
 	--radius-xs: calc(var(--radius) * 0.35);
 	--radius-sm: calc(var(--radius) * 0.55);
 	--radius-md: calc(var(--radius) * 0.75);

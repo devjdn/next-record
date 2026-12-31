@@ -47,6 +47,7 @@
 		"vitest-browser-svelte": "^2.2.1"
 	},
 	"dependencies": {
+		"@fontsource-variable/instrument-sans": "^6.0.0",
 		"@lucide/svelte": "^1.96.0",
 		"bits-ui": "^2.24.3",
 		"clsx": "^2.1.1",
