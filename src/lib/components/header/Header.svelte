@@ -6,6 +6,24 @@
     import LogOut from "@lucide/svelte/icons/log-out";
     import UserRound from "@lucide/svelte/icons/user-round";
     import Unplug from "@lucide/svelte/icons/unplug";
+    import { page } from "$app/state";
+    import { authClient } from "#lib/client.ts";
+    import LogIn from "@lucide/svelte/icons/log-in";
+    import UserRoundPlus from "@lucide/svelte/icons/user-round-plus";
+
+    const user = $derived(page.data.user);
+    const initials = $derived(
+        user?.name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((part: string) => part[0]?.toUpperCase())
+            .join(""),
+    );
+
+    async function signOut() {
+        const { error } = await authClient.signOut();
+        if (!error) window.location.assign("/login");
+    }
 </script>
 
 <header class="content-width page-grid h-16 items-center">
@@ -44,36 +62,48 @@
             class="-col-start-2 justify-self-end cursor-pointer"
         >
             {#snippet child({ props })}
-                <Avatar.Root {...props}>
-                    <!-- <Avatar.Image></Avatar.Image> -->
-                    <Avatar.Fallback>JP</Avatar.Fallback>
-                </Avatar.Root>
+                <button {...props} type="button" aria-label="Account menu">
+                    <Avatar.Root>
+                        <Avatar.Fallback>
+                            {#if user}{initials}{:else}<UserRound
+                                    class="size-4"
+                                />{/if}
+                        </Avatar.Fallback>
+                    </Avatar.Root>
+                </button>
             {/snippet}
         </DropdownMenu.Trigger>
 
         <DropdownMenu.Content side="bottom" align="end" sideOffset={12}>
             <DropdownMenu.Group>
-                <DropdownMenu.GroupHeading>
-                    My Account
-                </DropdownMenu.GroupHeading>
-                <DropdownMenu.Separator />
-                <DropdownMenu.Item>
-                    <UserRound />
-                    Profile
-                </DropdownMenu.Item>
-                <DropdownMenu.Item>
-                    <Unplug />
-                    Disconnect Discogs
-                </DropdownMenu.Item>
-                <DropdownMenu.Item>
-                    <Cog />
-                    Settings
-                </DropdownMenu.Item>
-                <DropdownMenu.Separator />
-                <DropdownMenu.Item variant="destructive">
-                    <LogOut />
-                    Sign out
-                </DropdownMenu.Item>
+                {#if user}
+                    <DropdownMenu.GroupHeading>
+                        My Account
+                    </DropdownMenu.GroupHeading>
+                    <DropdownMenu.Separator />
+                    <DropdownMenu.Item><UserRound /> Profile</DropdownMenu.Item>
+                    <DropdownMenu.Item>
+                        <Unplug /> Disconnect Discogs
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item><Cog /> Settings</DropdownMenu.Item>
+                    <DropdownMenu.Separator />
+                    <DropdownMenu.Item variant="destructive" onSelect={signOut}>
+                        <LogOut /> Sign out
+                    </DropdownMenu.Item>
+                {:else}
+                    <DropdownMenu.Item>
+                        {#snippet child({ props })}
+                            <a href="/login" {...props}><LogIn /> Log in</a>
+                        {/snippet}
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item>
+                        {#snippet child({ props })}
+                            <a href="/signup" {...props}>
+                                <UserRoundPlus /> Sign up
+                            </a>
+                        {/snippet}
+                    </DropdownMenu.Item>
+                {/if}
             </DropdownMenu.Group>
         </DropdownMenu.Content>
     </DropdownMenu.Root>
