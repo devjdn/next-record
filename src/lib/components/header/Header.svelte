@@ -5,11 +5,14 @@
     import Cog from "@lucide/svelte/icons/cog";
     import LogOut from "@lucide/svelte/icons/log-out";
     import UserRound from "@lucide/svelte/icons/user-round";
-    import Unplug from "@lucide/svelte/icons/unplug";
+    // import Unplug from "@lucide/svelte/icons/unplug";
+    import Plug from "@lucide/svelte/icons/plug";
     import { page } from "$app/state";
     import { authClient } from "#lib/client.ts";
     import LogIn from "@lucide/svelte/icons/log-in";
     import UserRoundPlus from "@lucide/svelte/icons/user-round-plus";
+
+    let connectForm = $state<HTMLFormElement | null>(null);
 
     const user = $derived(page.data.user);
     const initials = $derived(
@@ -82,8 +85,16 @@
                     </DropdownMenu.GroupHeading>
                     <DropdownMenu.Separator />
                     <DropdownMenu.Item><UserRound /> Profile</DropdownMenu.Item>
-                    <DropdownMenu.Item>
-                        <Unplug /> Disconnect Discogs
+                    <form
+                        bind:this={connectForm}
+                        method="POST"
+                        action="/api/discogs/connect"
+                        hidden
+                    ></form>
+                    <DropdownMenu.Item
+                        onSelect={() => connectForm?.requestSubmit()}
+                    >
+                        <Plug /> Connect Discogs
                     </DropdownMenu.Item>
                     <DropdownMenu.Item><Cog /> Settings</DropdownMenu.Item>
                     <DropdownMenu.Separator />

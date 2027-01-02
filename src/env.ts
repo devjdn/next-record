@@ -12,4 +12,14 @@ export const variables = defineEnvVars({
 		description:
 			"Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).",
 	},
+	DISCOGS_CONSUMER_KEY: {
+		description: "Consumer key for the registered Discogs application.",
+	},
+	DISCOGS_CONSUMER_SECRET: {
+		description: "Consumer secret for the registered Discogs application.",
+	},
+	DISCOGS_TOKEN_ENCRYPTION_KEY: {
+		description:
+			"Key used to encrypt stored Discogs access tokens. 32 random bytes, base64 encoded (`openssl rand -base64 32`).",
+	},
 });
